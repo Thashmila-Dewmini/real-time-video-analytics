@@ -1,7 +1,7 @@
 # 🎥 Real-Time Video Analytics System
 
 An advanced, production-style real-time video analytics system built using Computer Vision and Deep Learning techniques.  
-This project performs multi-ROI people counting, entry/exit analytics, tracking-based unique counting, and performance-optimized real-time inference.
+This project performs multi-ROI people counting, entry/exit analytics, tracking-based unique counting, and performance-optimized real-time inference pipeline.
 
 
 ---
@@ -17,6 +17,16 @@ This project performs multi-ROI people counting, entry/exit analytics, tracking-
 - Performance optimizations (frame skipping, resizing)
 - Works with **webcam or video files**
 
+
+---
+
+## ⭐ Project Highlights
+
+- Built end-to-end real-time video analytics pipeline from scratch
+- Designed scalable ROI-based analytics using external YAML configuration
+- Implemented ID-based tracking to prevent duplicate counting
+- Optimized inference for real-time performance on CPU
+- Dockerized application for reproducible deployment
 
 ---
 
@@ -43,6 +53,8 @@ real-time-video-analytics/
 │   ├── people_count.py
 │   ├── tracking.py
 │   └── webcam_detect.py
+├── models/
+│   └── yolov8n.pt
 ├── requirements.txt
 └── README.md
 ```
@@ -77,6 +89,23 @@ python src/optimized_roi_analytics.py
 Entry / Exit Counting
 ```
 python src/entry_exit_counter.py
+```
+
+## 🐳 Run with Docker
+
+⚠️ Note: GUI-based OpenCV windows require display support.
+For full Docker GUI support, use native execution or X11 forwarding.
+
+### Build Image
+```bash
+docker build -t video-analytics .
+```
+
+### Run Container
+```
+docker run --rm -it \
+    -v $(pwd)/models:/app/models \
+    video-analytics
 ```
 
 ## 🎯 Use Cases
