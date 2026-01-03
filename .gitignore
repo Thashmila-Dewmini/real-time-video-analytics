@@ -1,0 +1,17 @@
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Model files
+models/*.pt
+
+# Videos / large files
+data/*.mp4
+data/*.avi
+
+# OS files
+.DS_Store
+Thumbs.db

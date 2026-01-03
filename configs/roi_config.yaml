@@ -1,0 +1,12 @@
+camera_id: cam_01
+
+rois:
+  - name: entry_zone
+    y_min: 200
+    y_max: 350
+
+  - name: exit_zone
+    y_min: 351
+    y_max: 500
+
+confidence_threshold: 0.5
